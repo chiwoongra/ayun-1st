@@ -126,7 +126,7 @@ a{color:inherit}
 .map svg{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 0 0 1px #EBD9A4}
 .map.park{max-width:340px}
 .park-t{font-family:var(--serif);font-weight:700;font-size:17px;margin:34px 0 12px;text-align:center}
-.park-d{font-size:14px;line-height:1.75;margin:14px 4px 0;text-align:center}
+.park-d{font-size:14px;line-height:1.75;margin:14px 4px 0;text-align:center;text-wrap:balance}
 .map figcaption{font-size:12px;color:var(--soft);margin-top:10px}
 .route{list-style:none;margin:30px auto 0;padding:22px 20px;max-width:360px;text-align:left;background:var(--white);border-radius:16px;box-shadow:0 0 0 1px #F1DFA6}
 .route li{display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:center}
@@ -249,6 +249,7 @@ a{color:inherit}
 <clipPath id="pk-c"><rect width="400" height="250" rx="20"/></clipPath>
 <pattern id="pk-p" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#F1E4BC"/><path d="M0 0H24M0 0V24" stroke="#E8D8A8" stroke-width="1.5"/></pattern>
 <pattern id="pk-s" width="26" height="60" patternUnits="userSpaceOnUse"><rect width="26" height="60" fill="#D8D0BB"/><path d="M0 0V60" stroke="#B9AF93" stroke-width="2.5"/></pattern>
+<pattern id="pk-v" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#CDBF98"/><path d="M0 0V12" stroke="#A8996F" stroke-width="4"/></pattern>
 <marker id="pk-ah" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#E0782B"/></marker>
 </defs>
 <g clip-path="url(#pk-c)">
@@ -258,6 +259,8 @@ a{color:inherit}
 <rect x="0" y="180" width="400" height="70" fill="#7C7C7C"/>
 <line x1="0" y1="234" x2="400" y2="234" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="16 12" opacity=".85"/>
 <rect x="8" y="0" width="48" height="182" fill="#7C7C7C"/>
+<rect x="247" y="120" width="36" height="60" fill="url(#pk-v)"/>
+<path d="M247 120V180M283 120V180" stroke="#8F8059" stroke-width="2"/>
 </g>
 <path d="M58 8 H361 a14 14 0 0 1 14 14 V38 a14 14 0 0 1 -14 14 H92 V32 H58 Z" fill="#4B3416"/>
 <line x1="61" y1="32" x2="89" y2="32" stroke="#F2C230" stroke-width="5" stroke-linecap="round"/>
@@ -278,7 +281,7 @@ a{color:inherit}
 <path d="M322 206 L300 206 Q265 206 265 176 L265 82 Q265 62 245 62 L95 62 Q75 62 75 42 L75 40" fill="none" stroke="#E0782B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#pk-ah)"/>
 <g transform="translate(346 206) rotate(-90)"><rect x="-12" y="-20" width="24" height="42" rx="8" fill="#E0782B" stroke="#FFFFFF" stroke-width="2.5"/><rect x="-8" y="-13" width="16" height="9" rx="3" fill="#4B3416"/><rect x="-8" y="9" width="16" height="6" rx="2" fill="#4B3416" opacity=".8"/></g>
 </svg>
-    <p class="park-d">주차장 입구가 도로에서 잘 보이지 않습니다.<br>인도를 가로질러 올라간 뒤<br>주차장 입구로 들어가 주세요.</p>
+    <p class="park-d">차량 진입로가 보도블록과 비슷하니<br>안내도를 참고하셔서 진입해 주시기 바랍니다.</p>
   </figure>
 </section>
 
