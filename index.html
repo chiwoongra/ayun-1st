@@ -292,19 +292,41 @@ footer .btn.kakao{background:#FEE500}
   h += '</div>';
   document.getElementById('cal').innerHTML = h;
 
-  var now = new Date(); now.setHours(0,0,0,0);
-  var target = new Date(EVENT.y, EVENT.m-1, EVENT.d);
-  var diff = Math.round((target - now) / 86400000);
+  var target = new Date(EVENT.y, EVENT.m-1, EVENT.d, 14, 30, 0);
   var el = document.getElementById('dday');
-  if(diff > 0) el.innerHTML = '첫 생일까지 <b>'+diff+'</b>일 남았습니다';
-  else if(diff === 0) el.innerHTML = '<b>오늘</b>입니다. 와 주셔서 감사합니다';
-  else el.textContent = '';
+  function tick(){
+    var ms = target - new Date();
+    if(ms > 0){
+      var hrs = Math.floor(ms / 3600000);
+      var d = Math.floor(hrs / 24), h = hrs % 24;
+      el.innerHTML = '돌잔치까지 <b>'+d+'</b>일 <b>'+h+'</b>시간 남았습니다';
+    } else if(ms > -6*3600000){
+      el.innerHTML = '<b>오늘</b>입니다. 와 주셔서 감사합니다';
+    } else { el.textContent = ''; }
+  }
+  tick(); setInterval(tick, 60000);
 
-  function copy(text, note, msg){
-    var done = function(ok){ if(note){ note.textContent = ok ? msg : '복사하지 못했습니다. 길게 눌러 직접 복사해 주세요.'; } };
+  function legacyCopy(text){
     try{
-      navigator.clipboard.writeText(text).then(function(){done(true)}, function(){done(false)});
-    }catch(e){ done(false); }
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly','');
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+      document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    }catch(e){ return false; }
+  }
+  function copy(text, note, msg, cb){
+    var done = function(ok){
+      if(note){ note.textContent = ok ? msg : '복사하지 못했습니다. 길게 눌러 직접 복사해 주세요.'; }
+      if(cb){ cb(ok); }
+    };
+    try{
+      if(navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(text).then(function(){done(true)}, function(){done(legacyCopy(text))});
+      } else { done(legacyCopy(text)); }
+    }catch(e){ done(legacyCopy(text)); }
   }
   var note = document.getElementById('copy-note');
   document.getElementById('copy-addr').addEventListener('click', function(){
@@ -312,21 +334,34 @@ footer .btn.kakao{background:#FEE500}
   });
   document.getElementById('copy-link').addEventListener('click', function(){
     var b = this;
-    copy(location.href, null, '');
-    b.textContent = '링크를 복사했습니다';
-    setTimeout(function(){ b.textContent = '초대장 링크 복사'; }, 2200);
+    copy(location.href, null, '', function(ok){
+      b.textContent = ok ? '링크를 복사했습니다' : '복사 실패: 주소창에서 직접 복사해 주세요';
+      setTimeout(function(){ b.textContent = '초대장 링크 복사'; }, 2600);
+    });
   });
   var skb = document.getElementById('share-kakao');
+  var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  var inKakao = /KAKAOTALK/i.test(navigator.userAgent);
   skb.addEventListener('click', function(){
-    var data = {title:'아윤이의 첫 생일에 초대합니다', text:'2027년 1월 17일 일요일 오후 2시 30분, 포포인츠 바이 쉐라톤 서울 구로 2층 PDR AB룸', url:location.href};
+    var link = location.href.split('#')[0];
+    var data = {title:'아윤이의 첫 생일에 초대합니다', text:'2027년 1월 17일 일요일 오후 2시 30분\n포포인츠 바이 쉐라톤 서울 구로 2층 PDR AB룸', url:link};
     var fallback = function(){
-      copy(location.href, null, '');
-      skb.textContent = '링크를 복사했습니다. 카카오톡에 붙여넣어 보내 주세요';
-      setTimeout(function(){ skb.textContent = '카카오톡으로 공유'; }, 3500);
+      copy(link, null, '', function(ok){
+        if(!ok){
+          skb.textContent = '복사 실패: 주소창의 링크를 직접 보내 주세요';
+        } else if(isMobile && !inKakao){
+          skb.textContent = '링크를 복사했습니다. 카카오톡을 엽니다';
+          setTimeout(function(){ location.href = 'kakaotalk://launch'; }, 600);
+        } else {
+          skb.textContent = '링크를 복사했습니다. 카카오톡에 붙여넣어 보내 주세요';
+        }
+        setTimeout(function(){ skb.textContent = '카카오톡으로 공유'; }, 4000);
+      });
     };
     try{
-      if(navigator.share){ navigator.share(data).catch(function(e){ if(!e || e.name !== 'AbortError') fallback(); }); }
-      else { fallback(); }
+      if(navigator.share){
+        navigator.share(data).catch(function(e){ if(!e || e.name !== 'AbortError') fallback(); });
+      } else { fallback(); }
     }catch(e){ fallback(); }
   });
 })();
